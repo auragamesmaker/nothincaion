@@ -61,7 +61,7 @@
     function startRepeatingNotifications() {
       setInterval(() => {
         sendNotification("🔁 Repeating Alert", "This shows every 1 minute.");
-      }, 60000); // 1 minute
+      }, 1000); // 1 minute
       statusText.textContent = "Repeating notifications started (every 1 minute)";
     }
 
