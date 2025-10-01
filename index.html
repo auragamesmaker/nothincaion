@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notification Demo</title>
+</head>
+<body>
+  <h1>🔔 Web Notification Demo</h1>
+  <button onclick="sendNotification('Manual Notification', 'You clicked the button!')">Send Manual Notification</button>
+  <button onclick="scheduleNotification()">Schedule Notification (in 10 sec)</button>
+  <button onclick="startRepeatingNotifications()">Start Repeating Notifications (every 1 min)</button>
+  <p>Status: <span id="status">Waiting...</span></p>
+
+  <audio id="notifSound" src="https://notificationsounds.com/storage/sounds/file-sounds-1108-pristine.mp3" preload="auto"></audio>
+
+  <script>
+    const statusText = document.getElementById('status');
+    const sound = document.getElementById('notifSound');
+
+    // Check for support
+    if (!("Notification" in window)) {
+      alert("This browser does not support desktop notifications.");
+    }
+
+    // Ask for permission on load
+    document.addEventListener("DOMContentLoaded", function () {
+      if (Notification.permission !== "granted") {
+        Notification.requestPermission().then(permission => {
+          if (permission === "granted") {
+            statusText.textContent = "Notification permission granted ✅";
+          } else {
+            statusText.textContent = "Notification permission denied ❌";
+          }
+        });
+      } else {
+        statusText.textContent = "Notification permission already granted ✅";
+      }
+    });
+
+    // Send a notification
+    function sendNotification(title, body) {
+      if (Notification.permission === "granted") {
+        new Notification(title, {
+          body: body,
+          icon: "https://cdn-icons-png.flaticon.com/512/1827/1827392.png"
+        });
+        sound.play(); // optional sound
+      } else {
+        alert("Notifications are not enabled.");
+      }
+    }
+
+    // Schedule notification after delay
+    function scheduleNotification() {
+      setTimeout(() => {
+        sendNotification("⏰ Reminder", "This is your 10-second scheduled notification.");
+      }, 10000);
+    }
+
+    // Repeating notification
+    function startRepeatingNotifications() {
+      setInterval(() => {
+        sendNotification("🔁 Repeating Alert", "This shows every 1 minute.");
+      }, 60000); // 1 minute
+      statusText.textContent = "Repeating notifications started (every 1 minute)";
+    }
+
+    // Notify when tab becomes active again
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === 'visible') {
+        sendNotification("👀 Welcome Back!", "You returned to the page.");
+      }
+    });
+  </script>
+</body>
+</html>
